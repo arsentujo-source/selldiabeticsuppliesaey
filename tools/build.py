@@ -14,6 +14,7 @@ FAVICON = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' vie
 
 LD = {
   "@context": "https://schema.org", "@type": "LocalBusiness",
+  "logo": SITE + "/favicon-512.png", "image": SITE + "/favicon-512.png",
   "name": NAME, "url": SITE + "/", "telephone": "+1-818-381-6358", "email": EMAIL,
   "description": "We buy diabetic test strips, CGM sensors such as Dexcom and FreeStyle Libre, and Omnipod pods for cash in Los Angeles. Meet us or schedule a pickup in LA. Open 8am to 8pm daily.",
   "areaServed": {"@type": "AdministrativeArea", "name": "Los Angeles County, CA"},
@@ -44,7 +45,10 @@ def head(title, desc, path, extra=""):
 <meta property="og:url" content="{SITE}{path}">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0f172a">
-<link rel="icon" href="{FAVICON}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap">
