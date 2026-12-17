@@ -24,7 +24,7 @@ LD = {
 }
 
 CUR = ' aria-current="page"'
-NAV = [("/", "Home"), ("/submit/", "Submit Supplies"), ("/#buy", "What We Buy"), ("/#how", "How It Works"),
+NAV = [("/", "Home"), ("/#buy", "What We Buy"), ("/#how", "How It Works"),
        ("/#faq", "FAQ"), ("/contact/", "Contact")]
 
 def head(title, desc, path, extra=""):
@@ -85,12 +85,12 @@ FINAL = f'''<section class="final">
 FOOTER = f'''<footer>
   <div class="wrap">
     <div><h4>{NAME}</h4><p>We buy unused diabetic test strips, CGM sensors and Omnipod pods for cash in Los Angeles. Meet us or schedule a pickup in LA and get paid in cash.</p></div>
-    <div><h4>Quick links</h4><ul><li><a href="/">Home</a></li><li><a href="/submit/">Submit Supplies</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+    <div><h4>Quick links</h4><ul><li><a href="/">Home</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/contact/">Contact</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>8am – 8pm daily</li><li>Meetups &amp; pickups in LA</li></ul></div>
     <div class="copy"><span>© <span id="yr">2026</span> {NAME}. All rights reserved.</span><span><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></span></div>
   </div>
 </footer>
-<div class="mobilecall"><a class="btn btn-red" href="{TEL}">Call Now</a><a class="btn btn-navy" href="/submit/">Get Offer</a></div>
+<div class="mobilecall"><a class="btn btn-red" href="{TEL}">Call Now</a><a class="btn btn-navy" href="{TEL}">Get Offer</a></div>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
 </body>
 </html>
@@ -103,21 +103,19 @@ def hidden(subject):
         <input type="hidden" name="redirect" value="{SITE}/thanks/">
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'''
 
-def offer_form(title_tag="h3", title="Get Your Free Cash Offer"):
-    return f'''<form class="formcard" action="{FORM}" method="POST">
+def call_card(title_tag="h3", title="Get Your Free Cash Offer"):
+    return f'''<div class="formcard">
       <{title_tag} style="font-size:1.25rem;color:var(--navy)">{title}</{title_tag}>
-      <p class="sub">Tell us what you have and we'll call or text you back with an offer. Prefer to talk? Call <a href="{TEL}" style="color:var(--red);font-weight:700">{PHONE}</a>.</p>
-      {hidden("New supplies submission - selldiabeticsuppliesaey.com")}
-      <div class="grid2">
-        <div class="field"><label for="f-name">Name <span class="req">*</span></label><input id="f-name" name="Name" autocomplete="name" placeholder="Your name" required></div>
-        <div class="field"><label for="f-phone">Phone number <span class="req">*</span></label><input id="f-phone" name="Phone" type="tel" autocomplete="tel" placeholder="(323) 555-0147" required></div>
-        <div class="field"><label for="f-type">What are you selling? <span class="req">*</span></label><select id="f-type" name="Type" required><option value="" disabled selected>Select one</option><option>Test strips</option><option>Dexcom sensors</option><option>FreeStyle Libre sensors</option><option>Other CGM sensors</option><option>Omnipod pods</option><option>A mix of supplies</option></select></div>
-        <div class="field"><label for="f-city">City or ZIP</label><input id="f-city" name="City or ZIP" placeholder="e.g. Van Nuys or 91405"></div>
-      </div>
-      <div class="field"><label for="f-items">Items, quantities and expiration dates <span class="req">*</span></label><textarea id="f-items" name="Items" rows="4" placeholder="e.g. 10 boxes OneTouch Ultra 100ct, exp. 08/2027 · 6 Dexcom G7 sensors, exp. 03/2027" required></textarea></div>
-      <button class="btn btn-red" type="submit">Get My Offer</button>
-      <p class="fine" style="text-align:center">We'll call or text you back. Your info is only used for your offer.</p>
-    </form>'''
+      <p class="sub">Call us and get a cash offer over the phone. Open 8am – 8pm, every day.</p>
+      <p style="font-size:2rem;font-weight:800;color:var(--navy);margin-top:1rem;font-variant-numeric:tabular-nums">{PHONE}</p>
+      <a class="btn btn-red" href="{TEL}">{PHONE_SVG}Call Now</a>
+      <p style="font-weight:700;color:var(--navy);margin-top:1.4rem">Have this ready when you call:</p>
+      <ul class="checks">
+        <li>What you're selling (brand and product)</li>
+        <li>How many boxes, sensors or pods</li>
+        <li>The expiration date on each</li>
+      </ul>
+    </div>'''
 
 def write(path, html):
     d = os.path.join(ROOT, path.strip("/"))
@@ -133,10 +131,10 @@ OVAL = '<rect x="24" y="32" width="52" height="36" rx="18" fill="#0f172a"/><rect
 
 FAQ = [
   ("What do you buy?", "Diabetic test strips, CGM sensors including Dexcom and FreeStyle Libre, and Omnipod 5 and Omnipod DASH pods. Not sure about an item? Call or text us and ask."),
-  ("How do I get an offer?", "Call or text us, or fill out the form with the items, quantities and expiration dates. We'll get back to you with a cash offer."),
+  ("How do I get an offer?", "Call us at (818) 381-6358 and tell us the items, quantities and expiration dates. We'll give you a cash offer over the phone."),
   ("How do I get my supplies to you?", "We meet you in Los Angeles or pick up your supplies in LA. We'll set a time and place that works for you."),
   ("How do I get paid?", "In cash, at the meetup or pickup."),
-  ("What information should I send?", "The brand and product name, how many boxes or sensors you have, and the expiration date on each. Photos of the boxes help us make an accurate offer."),
+  ("What should I have ready when I call?", "The brand and product name, how many boxes, sensors or pods you have, and the expiration date on each."),
   ("Do I have to accept the offer?", "No. Offers are free and there's no obligation."),
   ("What are your hours?", "8am to 8pm, every day of the week."),
 ]
@@ -152,10 +150,10 @@ home = head("Sell Diabetic Test Strips & CGM Sensors for Cash in Los Angeles | S
     <div>
       <span class="pill">💵 Cash for diabetic supplies · Los Angeles, CA · Meetups &amp; pickups</span>
       <h1>Sell Your Diabetic Test Strips &amp; CGM Sensors for Cash in <em>Los Angeles, CA</em></h1>
-      <p class="lede">Have extra test strips, Dexcom or FreeStyle Libre sensors, or Omnipod pods you don't need? We buy them for cash. Tell us what you have, get a free offer, and get paid in cash when we meet or pick up in LA.</p>
+      <p class="lede">Have extra test strips, Dexcom or FreeStyle Libre sensors, or Omnipod pods you don't need? We buy them for cash. Call us, get a free offer, and get paid in cash when we meet or pick up in LA.</p>
       <div class="ctas">
         <a class="btn btn-red" href="{TEL}">{PHONE_SVG}Call Now: {PHONE}</a>
-        <a class="btn btn-ghost" href="/submit/">Get a Free Offer</a>
+        <a class="btn btn-ghost" href="{TEL}">Get a Free Offer</a>
       </div>
       <div class="badges">
         <div class="badge"><div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800">✓</div><div><b>Free</b><span class="sm">No-obligation offer</span></div></div>
@@ -167,7 +165,6 @@ home = head("Sell Diabetic Test Strips & CGM Sensors for Cash in Los Angeles | S
       <p class="sub">Talk to a real person. Call or text us any day, 8am to 8pm.</p>
       <p style="font-size:1.9rem;font-weight:800;color:var(--navy);margin-top:1rem;font-variant-numeric:tabular-nums">{PHONE}</p>
       <a class="btn btn-red" href="{TEL}">{PHONE_SVG}Call Now</a>
-      <a class="btn btn-navy" href="/submit/" style="margin-top:.6rem">Get a Free Offer Online</a>
       <ul class="checks">
         <li>Diabetic test strips</li>
         <li>Dexcom sensors</li>
@@ -189,13 +186,13 @@ home = head("Sell Diabetic Test Strips & CGM Sensors for Cash in Los Angeles | S
     </div>
     <div class="cards cards4">
       <article class="svc"><div class="art" style="background:#ffffff"><img src="/assets/test-strips.webp" alt="FreeStyle Lite test strips box" width="541" height="560" loading="lazy" style="width:48%;height:auto;display:block"></div>
-        <div class="body"><h3>Test Strips</h3><p>Boxes of blood glucose test strips. Tell us the brand, box count and expiration dates.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
+        <div class="body"><h3>Test Strips</h3><p>Boxes of blood glucose test strips. Tell us the brand, box count and expiration dates.</p><a class="more" href="{TEL}">Call for an offer →</a></div></article>
       <article class="svc"><div class="art" style="background:#ffffff"><img src="/assets/dexcom-g7.webp" alt="Dexcom G7 sensor box" width="560" height="560" loading="lazy" style="width:50%;height:auto;display:block"></div>
-        <div class="body"><h3>Dexcom Sensors</h3><p>Dexcom CGM sensors. Tell us the model, how many you have and the expiration dates.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
+        <div class="body"><h3>Dexcom Sensors</h3><p>Dexcom CGM sensors. Tell us the model, how many you have and the expiration dates.</p><a class="more" href="{TEL}">Call for an offer →</a></div></article>
       <article class="svc"><div class="art" style="background:#ffffff"><img src="/assets/libre-3-plus.webp" alt="FreeStyle Libre 3 Plus sensor box" width="504" height="560" loading="lazy" style="width:45%;height:auto;display:block"></div>
-        <div class="body"><h3>FreeStyle Libre Sensors</h3><p>FreeStyle Libre CGM sensors. Tell us the model, how many you have and the expiration dates.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
+        <div class="body"><h3>FreeStyle Libre Sensors</h3><p>FreeStyle Libre CGM sensors. Tell us the model, how many you have and the expiration dates.</p><a class="more" href="{TEL}">Call for an offer →</a></div></article>
       <article class="svc"><div class="art" style="background:#ffffff;display:flex;justify-content:center;align-items:center;gap:4%"><img src="/assets/omnipod-5.webp" alt="Omnipod 5 pods box" width="480" height="473" loading="lazy" style="width:42%;height:auto;display:block"><img src="/assets/omnipod-dash.webp" alt="Omnipod DASH pods box" width="480" height="457" loading="lazy" style="width:42%;height:auto;display:block"></div>
-        <div class="body"><h3>Omnipod Pods</h3><p>Omnipod 5 and Omnipod DASH pods. Tell us the model, how many boxes you have and the expiration dates.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
+        <div class="body"><h3>Omnipod Pods</h3><p>Omnipod 5 and Omnipod DASH pods. Tell us the model, how many boxes you have and the expiration dates.</p><a class="more" href="{TEL}">Call for an offer →</a></div></article>
     </div>
   </div>
 </section>
@@ -205,7 +202,7 @@ home = head("Sell Diabetic Test Strips & CGM Sensors for Cash in Los Angeles | S
     <div>
       <p class="kicker">Don't let them expire</p>
       <h2>Ready to Sell Your Diabetic Supplies?</h2>
-      <p class="lede">Unused supplies lose value as they get closer to their expiration date. Send us what you have today and get a free cash offer.</p>
+      <p class="lede">Unused supplies lose value as they get closer to their expiration date. Call us today and get a free cash offer.</p>
       <p style="font-weight:700;margin-top:1.6rem">Good times to sell:</p>
       <div class="signs">
         <div class="sign"><i>!</i><div><b>You switched to a CGM</b><span>Sell the test strips you no longer use.</span></div></div>
@@ -214,7 +211,7 @@ home = head("Sell Diabetic Test Strips & CGM Sensors for Cash in Los Angeles | S
       </div>
       <a class="btn btn-red" href="{TEL}" style="margin-top:2rem">Call {PHONE}</a>
     </div>
-    {offer_form()}
+    {call_card()}
   </div>
 </section>
 
@@ -226,8 +223,8 @@ home = head("Sell Diabetic Test Strips & CGM Sensors for Cash in Los Angeles | S
       <p>Simple, local and no obligation.</p>
     </div>
     <div class="process">
-      <div class="proc"><h3>Tell us what you have</h3><p>Call, text or fill out the form with the items, quantities and expiration dates. Photos help.</p></div>
-      <div class="proc"><h3>Get your offer</h3><p>We review your list and send you a cash offer. It's free, with no obligation.</p></div>
+      <div class="proc"><h3>Tell us what you have</h3><p>Call us and tell us the items, quantities and expiration dates.</p></div>
+      <div class="proc"><h3>Get your offer</h3><p>We give you a cash offer over the phone. It's free, with no obligation.</p></div>
       <div class="proc"><h3>Meet up or pickup</h3><p>Meet us in Los Angeles, or we pick up your supplies in LA at a time that works for you.</p></div>
       <div class="proc"><h3>Get paid</h3><p>We check the supplies and pay you in cash on the spot.</p></div>
     </div>
@@ -248,56 +245,20 @@ home = head("Sell Diabetic Test Strips & CGM Sensors for Cash in Los Angeles | S
 ''' + FINAL + "</main>\n" + FOOTER
 write("/", home)
 
-submit = head(f"Submit Your Diabetic Supplies for a Free Cash Offer | {NAME}",
-              "Tell us what diabetic test strips or CGM sensors you have and get a free cash offer. Meetups and pickups in Los Angeles.",
-              "/submit/") + header("/submit/") + f'''
-<main>
-<section class="pagehero"><div class="wrap">
-  <p class="kicker" style="color:var(--gold)">Free offer</p>
-  <h1>Submit Your Supplies</h1>
-  <p>Fill out the form below to get a free cash offer for your diabetic supplies. We'll review it and get back to you.</p>
-</div></section>
-<section class="sec soft">
-  <div class="wrap twocol">
-    {offer_form("h2", "Your supplies")}
-    <aside class="panel dark">
-      <h2>Prefer to call?</h2>
-      <p style="margin-top:.4rem">Skip the form and get an offer over the phone.</p>
-      <a class="btn btn-red" href="{TEL}">{PHONE_SVG}Call {PHONE}</a>
-      <div class="info">
-        <div><small>Email</small><b><a href="mailto:{EMAIL}">{EMAIL}</a></b></div>
-        <div><small>Hours</small><b>8am – 8pm daily</b></div>
-        <div><small>Location</small><b>Los Angeles, CA</b><span>Meetups &amp; pickups in LA</span></div>
-      </div>
-    </aside>
-  </div>
-</section>
-</main>
-''' + FOOTER
-write("/submit/", submit)
+write("/submit/", f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}/"><meta http-equiv="refresh" content="0; url=/"><a href="/">Continue</a>')
 
 contact = head(f"Contact Us | {NAME}",
-               "Questions about selling diabetic supplies in Los Angeles? Call or text (818) 381-6358, email us, or send a message.",
+               "Questions about selling diabetic supplies in Los Angeles? Call (818) 381-6358 or email us. Open 8am to 8pm daily.",
                "/contact/") + header("/contact/") + f'''
 <main>
 <section class="pagehero"><div class="wrap">
   <p class="kicker" style="color:var(--gold)">Contact</p>
   <h1>Get in Touch</h1>
-  <p>Have questions about selling your supplies? Send us a message. For the fastest answer, call or text.</p>
+  <p>Have questions about selling your supplies? Call us, any day from 8am to 8pm.</p>
 </div></section>
 <section class="sec soft">
   <div class="wrap twocol">
-    <form class="formcard" action="{FORM}" method="POST">
-      <h2 style="font-size:1.25rem;color:var(--navy)">Send us a message</h2>
-      {hidden("New message - selldiabeticsuppliesaey.com")}
-      <div class="grid2">
-        <div class="field"><label for="c-name">Name <span class="req">*</span></label><input id="c-name" name="Name" autocomplete="name" placeholder="Your name" required></div>
-        <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="Phone" type="tel" autocomplete="tel" placeholder="(323) 555-0147"></div>
-      </div>
-      <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
-      <div class="field"><label for="c-msg">Message <span class="req">*</span></label><textarea id="c-msg" name="Message" rows="5" placeholder="How can we help you?" required></textarea></div>
-      <button class="btn btn-red" type="submit">Send Message</button>
-    </form>
+    {call_card("h2", "Call us for a free offer")}
     <aside class="panel dark">
       <h2>Contact information</h2>
       <div class="info">
@@ -335,12 +296,12 @@ def prose_page(path, title, desc, body):
 privacy_body = f'''
 <p>{NAME} ("we", "us") buys diabetic supplies in the Los Angeles area. This policy explains what information we collect through selldiabeticsuppliesaey.com and how we use it.</p>
 <h2>Information we collect</h2>
-<ul><li>Details you send us in our forms: your name, phone number, email address, city or ZIP code, and the supplies you want to sell.</li><li>Messages you send us by phone, text or email.</li></ul>
+<ul><li>What you tell us by phone, text or email: your name, phone number, and the supplies you want to sell.</li></ul>
 <p>We do not ask for medical records or prescription information. Please don't send it.</p>
 <h2>How we use it</h2>
 <ul><li>To review your supplies and send you an offer.</li><li>To contact you about your offer and arrange a meetup or pickup.</li></ul>
 <h2>Sharing</h2>
-<p>We do not sell your personal information. Form submissions are delivered to us by email through a form service (Web3Forms). We may share information when required by law.</p>
+<p>We do not sell your personal information. We may share information when required by law.</p>
 <h2>Your choices</h2>
 <p>You can ask us to see, correct or delete the personal information we hold about you. California residents have these rights under the California Consumer Privacy Act (CCPA).</p>
 <h2>Contact</h2>
@@ -377,7 +338,7 @@ open(os.path.join(ROOT, "404.html"), "w").write(nf)
 
 open(os.path.join(ROOT, "CNAME"), "w").write("www.selldiabeticsuppliesaey.com\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-urls = ["/", "/submit/", "/contact/", "/privacy/", "/terms/"]
+urls = ["/", "/contact/", "/privacy/", "/terms/"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>2026-12-17</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open(os.path.join(ROOT, ".nojekyll"), "w").write("")
