@@ -10,7 +10,7 @@ ACCESS_KEY = "68bb60e7-7fbe-4b50-b588-2bf3da87cb55"
 CSSV = hashlib.md5(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]
 
 PHONE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
-FAVICON = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='700' font-size='38' text-anchor='middle' fill='%23facc15'%3E$%3C/text%3E%3C/svg%3E"
+FAVICON = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='700' font-size='38' text-anchor='middle' fill='%2360a5fa'%3E$%3C/text%3E%3C/svg%3E"
 
 LD = {
   "@context": "https://schema.org", "@type": "LocalBusiness",
@@ -125,7 +125,7 @@ def write(path, html):
 def art(bg, svg):
     return f'<div class="art" style="background:{bg}"><svg viewBox="0 0 100 100" aria-hidden="true">{svg}</svg></div>'
 
-STRIPS = '<rect x="22" y="20" width="56" height="64" rx="6" fill="#0f172a"/><rect x="28" y="28" width="44" height="18" rx="3" fill="#dbeafe"/><rect x="34" y="54" width="6" height="22" rx="2" fill="#facc15"/><rect x="47" y="54" width="6" height="22" rx="2" fill="#facc15"/><rect x="60" y="54" width="6" height="22" rx="2" fill="#facc15"/>'
+STRIPS = '<rect x="22" y="20" width="56" height="64" rx="6" fill="#0f172a"/><rect x="28" y="28" width="44" height="18" rx="3" fill="#dbeafe"/><rect x="34" y="54" width="6" height="22" rx="2" fill="#60a5fa"/><rect x="47" y="54" width="6" height="22" rx="2" fill="#60a5fa"/><rect x="60" y="54" width="6" height="22" rx="2" fill="#60a5fa"/>'
 CGM = '<circle cx="50" cy="50" r="30" fill="#0f172a"/><circle cx="50" cy="50" r="21" fill="#dbeafe"/><circle cx="50" cy="50" r="7" fill="#2563eb"/>'
 OVAL = '<rect x="24" y="32" width="52" height="36" rx="18" fill="#0f172a"/><rect x="31" y="39" width="38" height="22" rx="11" fill="#dbeafe"/><circle cx="50" cy="50" r="5" fill="#2563eb"/>'
 
