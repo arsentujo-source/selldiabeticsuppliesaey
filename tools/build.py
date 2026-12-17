@@ -15,9 +15,12 @@ FAVICON = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' vie
 LD = {
   "@context": "https://schema.org", "@type": "LocalBusiness",
   "name": NAME, "url": SITE + "/", "telephone": "+1-818-381-6358", "email": EMAIL,
-  "description": "We buy diabetic test strips and CGM sensors such as Dexcom and FreeStyle Libre for cash in Los Angeles. Meet us or schedule a pickup in LA.",
+  "description": "We buy diabetic test strips and CGM sensors such as Dexcom and FreeStyle Libre for cash in Los Angeles. Meet us or schedule a pickup in LA. Open 8am to 8pm daily.",
   "areaServed": {"@type": "AdministrativeArea", "name": "Los Angeles County, CA"},
   "address": {"@type": "PostalAddress", "addressLocality": "Los Angeles", "addressRegion": "CA", "addressCountry": "US"},
+  "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "08:00", "closes": "20:00"}],
 }
 
 CUR = ' aria-current="page"'
@@ -53,7 +56,7 @@ def header(active):
     links = "\n      ".join(f'<a href="{h}"{CUR if h == active else ""}>{t}</a>' for h, t in NAV)
     return f'''<div class="topbar">
   <div class="wrap">
-    <span><span class="dot"></span><b>We buy diabetic supplies for cash</b> · Los Angeles, CA</span>
+    <span><span class="dot"></span><b>Open today 8am – 8pm</b> · We buy diabetic supplies for cash</span>
     <span class="right">Meetups &amp; pickups in LA · <a href="mailto:{EMAIL}">{EMAIL}</a></span>
   </div>
 </div>
@@ -73,7 +76,7 @@ def header(active):
 
 FINAL = f'''<section class="final">
   <div class="wrap">
-    <div><h2>Have Extra Diabetic Supplies? We're Buying.</h2><p>Call or text us for a free cash offer.</p></div>
+    <div><h2>Have Extra Diabetic Supplies? We're Buying.</h2><p>Open 8am – 8pm daily. Call or text for a free cash offer.</p></div>
     <a class="btn" href="{TEL}">Call {PHONE}</a>
   </div>
 </section>
@@ -81,9 +84,9 @@ FINAL = f'''<section class="final">
 
 FOOTER = f'''<footer>
   <div class="wrap">
-    <div><h4>{NAME}</h4><p>We buy unused diabetic test strips and CGM sensors for cash in Los Angeles. Meet us or schedule a pickup in LA.</p></div>
+    <div><h4>{NAME}</h4><p>We buy unused diabetic test strips and CGM sensors for cash in Los Angeles. Meet us or schedule a pickup in LA and get paid in cash.</p></div>
     <div><h4>Quick links</h4><ul><li><a href="/">Home</a></li><li><a href="/submit/">Submit Supplies</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/contact/">Contact</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Los Angeles, CA</li><li>Meetups &amp; pickups in LA</li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>8am – 8pm daily</li><li>Meetups &amp; pickups in LA</li></ul></div>
     <div class="copy"><span>© <span id="yr">2026</span> {NAME}. All rights reserved.</span><span><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></span></div>
   </div>
 </footer>
@@ -132,8 +135,10 @@ FAQ = [
   ("What do you buy?", "Diabetic test strips and CGM sensors, including Dexcom and FreeStyle Libre. Not sure about an item? Call or text us and ask."),
   ("How do I get an offer?", "Call or text us, or fill out the form with the items, quantities and expiration dates. We'll get back to you with a cash offer."),
   ("How do I get my supplies to you?", "We meet you in Los Angeles or pick up your supplies in LA. We'll set a time and place that works for you."),
+  ("How do I get paid?", "In cash, at the meetup or pickup."),
   ("What information should I send?", "The brand and product name, how many boxes or sensors you have, and the expiration date on each. Photos of the boxes help us make an accurate offer."),
   ("Do I have to accept the offer?", "No. Offers are free and there's no obligation."),
+  ("What are your hours?", "8am to 8pm, every day of the week."),
 ]
 faq_html = "\n      ".join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(FAQ))
 FAQ_LD = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}
@@ -147,7 +152,7 @@ home = head("Sell Diabetic Test Strips & CGM Sensors for Cash in Los Angeles | S
     <div>
       <span class="pill">💵 Cash for diabetic supplies · Los Angeles, CA · Meetups &amp; pickups</span>
       <h1>Sell Your Diabetic Test Strips &amp; CGM Sensors for Cash in <em>Los Angeles, CA</em></h1>
-      <p class="lede">Have extra test strips or Dexcom and FreeStyle Libre sensors you don't need? We buy them for cash. Tell us what you have, get a free offer, and meet us or schedule a pickup in LA.</p>
+      <p class="lede">Have extra test strips or Dexcom and FreeStyle Libre sensors you don't need? We buy them for cash. Tell us what you have, get a free offer, and get paid in cash when we meet or pick up in LA.</p>
       <div class="ctas">
         <a class="btn btn-red" href="{TEL}">{PHONE_SVG}Call Now: {PHONE}</a>
         <a class="btn btn-ghost" href="/submit/">Get a Free Offer</a>
@@ -159,7 +164,7 @@ home = head("Sell Diabetic Test Strips & CGM Sensors for Cash in Los Angeles | S
     </div>
     <div class="card-est">
       <h2 style="font-size:1.25rem;color:var(--navy)">Want to sell your supplies?</h2>
-      <p class="sub">Talk to a real person. Call or text us for a free offer.</p>
+      <p class="sub">Talk to a real person. Call or text us any day, 8am to 8pm.</p>
       <p style="font-size:1.9rem;font-weight:800;color:var(--navy);margin-top:1rem;font-variant-numeric:tabular-nums">{PHONE}</p>
       <a class="btn btn-red" href="{TEL}">{PHONE_SVG}Call Now</a>
       <a class="btn btn-navy" href="/submit/" style="margin-top:.6rem">Get a Free Offer Online</a>
@@ -167,7 +172,7 @@ home = head("Sell Diabetic Test Strips & CGM Sensors for Cash in Los Angeles | S
         <li>Diabetic test strips</li>
         <li>Dexcom sensors</li>
         <li>FreeStyle Libre sensors</li>
-        <li>We buy directly and pay you</li>
+        <li>Paid in cash at the meetup or pickup</li>
         <li>Meetups &amp; pickups in Los Angeles</li>
       </ul>
     </div>
@@ -221,7 +226,7 @@ home = head("Sell Diabetic Test Strips & CGM Sensors for Cash in Los Angeles | S
       <div class="proc"><h3>Tell us what you have</h3><p>Call, text or fill out the form with the items, quantities and expiration dates. Photos help.</p></div>
       <div class="proc"><h3>Get your offer</h3><p>We review your list and send you a cash offer. It's free, with no obligation.</p></div>
       <div class="proc"><h3>Meet up or pickup</h3><p>Meet us in Los Angeles, or we pick up your supplies in LA at a time that works for you.</p></div>
-      <div class="proc"><h3>Get paid</h3><p>We check the supplies and pay you directly.</p></div>
+      <div class="proc"><h3>Get paid</h3><p>We check the supplies and pay you in cash on the spot.</p></div>
     </div>
   </div>
 </section>
@@ -258,6 +263,7 @@ submit = head(f"Submit Your Diabetic Supplies for a Free Cash Offer | {NAME}",
       <a class="btn btn-red" href="{TEL}">{PHONE_SVG}Call {PHONE}</a>
       <div class="info">
         <div><small>Email</small><b><a href="mailto:{EMAIL}">{EMAIL}</a></b></div>
+        <div><small>Hours</small><b>8am – 8pm daily</b></div>
         <div><small>Location</small><b>Los Angeles, CA</b><span>Meetups &amp; pickups in LA</span></div>
       </div>
     </aside>
@@ -295,6 +301,7 @@ contact = head(f"Contact Us | {NAME}",
         <div><small>Phone</small><b><a href="{TEL}">{PHONE}</a></b><span>Call or text</span></div>
         <div><small>Email</small><b><a href="mailto:{EMAIL}">{EMAIL}</a></b></div>
         <div><small>Location</small><b>Los Angeles, CA</b><span>Meetups &amp; pickups in LA</span></div>
+        <div><small>Business hours</small><b>Every day</b><span>8:00 AM – 8:00 PM</span></div>
       </div>
       <a class="btn btn-red" href="{TEL}">{PHONE_SVG}Call Now</a>
     </aside>
@@ -344,7 +351,7 @@ terms_body = f'''
 <h2>Your supplies</h2>
 <ul><li>You must be the legal owner of the supplies you sell.</li><li>We may decline any item.</li></ul>
 <h2>Meetups and pickups</h2>
-<p>Sales are completed in person in Los Angeles, at a meetup or a pickup we arrange with you.</p>
+<p>Sales are completed in person in Los Angeles, at a meetup or a pickup we arrange with you. We pay in cash when the sale is completed.</p>
 <h2>Website</h2>
 <p>We try to keep the information on this website accurate, but it may change without notice. This website is provided as is.</p>
 <h2>Contact</h2>
