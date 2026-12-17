@@ -189,7 +189,7 @@ home = head("Sell Diabetic Test Strips & CGM Sensors for Cash in Los Angeles | S
     <div class="cards">
       <article class="svc">{art("#eff6ff", STRIPS)}
         <div class="body"><h3>Test Strips</h3><p>Boxes of blood glucose test strips. Tell us the brand, box count and expiration dates.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
-      <article class="svc">{art("#eef2f7", OVAL)}
+      <article class="svc"><div class="art" style="background:#ffffff"><img src="/assets/dexcom-g7.webp" alt="Dexcom G7 sensor box" width="560" height="560" loading="lazy" style="width:50%;height:auto;display:block"></div>
         <div class="body"><h3>Dexcom Sensors</h3><p>Dexcom CGM sensors. Tell us the model, how many you have and the expiration dates.</p><a class="more" href="/submit/">Get my offer →</a></div></article>
       <article class="svc">{art("#eff6ff", CGM)}
         <div class="body"><h3>FreeStyle Libre Sensors</h3><p>FreeStyle Libre CGM sensors. Tell us the model, how many you have and the expiration dates.</p><a class="more" href="/submit/">Get my offer →</a></div></article>

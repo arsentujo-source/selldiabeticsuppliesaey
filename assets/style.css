@@ -107,7 +107,7 @@ section.sec{padding-block:4.5rem}
 /* service cards */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
 .svc{background:var(--white);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px -20px rgba(15,23,42,.45);display:flex;flex-direction:column}
-.svc .art{aspect-ratio:16/9;max-width:100%;display:grid;place-items:center}
+.svc .art{aspect-ratio:16/9;max-width:100%;display:grid;place-items:center;overflow:hidden}
 .svc .art svg{width:46%;height:auto}
 .svc .body{padding:1.2rem 1.3rem 1.4rem;display:grid;gap:.55rem;flex:1;align-content:start}
 .svc .body p{color:var(--muted);font-size:.93rem}
